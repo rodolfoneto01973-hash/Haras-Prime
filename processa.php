@@ -1,19 +1,25 @@
 <?php
+ob_start();
 
 include 'cabecalho.php';
 
-if (empty($_GET['txt_busca'])) {
-   
-    header('Location: index.php');
-    exit;
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+
+    if (empty($_GET['txt_busca'])) {
+        header('Location: index.php');
+        exit;
+    }
+
+    $busca = $_GET['txt_busca'];
+
+    echo "Resultado da Busca: </br>";
+    echo "Você pesquisou por: " . $busca . "";
 }
 
 
-$busca = $_GET['txt_busca'];
-
-
-echo "<h2>Resultado da Busca</h2>";
-echo "<p>Você pesquisou por: <strong>" . $busca . "</strong></p>";
 ?>
+
+</div>
+
 </body>
 </html>
