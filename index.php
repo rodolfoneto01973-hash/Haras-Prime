@@ -13,7 +13,7 @@
 
         /* Configurações básicas da página inteira */
         body {
-            background-color: #eaeaf4; /* Tom de areia claro (fundo elegante e rústico) */
+            background-color: #f4f1ea; /* Tom de areia claro (fundo elegante e rústico) */
             color: #2c1d11;            /* Marrom escuro para garantir excelente contraste de leitura */
             font-family: 'Georgia', serif; /* Fonte com serifa que transmite tradição/sofisticação */
             margin: 0;                 /* Remove margens padrão do navegador nas bordas da tela */
