@@ -1,55 +1,71 @@
 <?php
 
+ob_start();
+
 include 'cabecalho.php';
 
-if (isset($_GET['txt_busca'])) {
 
-if (empty($_GET['txt_busca'])) {
-   
-    header('Location: index.php');
-    exit;
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+
+    if (empty($_GET['txt_busca'])) {
+        header('Location: index.php');
+        exit;
+    }
+
+    $busca = $_GET['txt_busca'];
+
+    echo "Resultado da Busca: </br>";
+    echo "Você pesquisou por: " . $busca . " ";
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-$busca = $_GET['txt_busca'];
+    $nome = $_POST['txt_nome'];
+    $idade = $_POST['num_idade'];
+    $valor = $_POST['num_valor'];
+    $parcelas = $_POST['sel_parcelas'];
+
+    // Valor inicial
+    $valorTotal = $valor;
+
+    // Aplicação dos juros
+    if ($parcelas == 12) {
+
+        $valorTotal = $valor * 1.05;
+
+    } elseif ($parcelas == 24) {
+
+        $valorTotal = $valor * 1.12;
+    }
+
+    // Cálculo do valor de cada parcela
+    $valorParcela = $valorTotal / $parcelas;
 
 
-echo "<h2>Resultado da Busca</h2>";
-echo "<p>Você pesquisou por: <strong>" . $busca . "</strong></p>";
-}
+    echo "<h2>Simulação de Financiamento</h2>";
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST'){
+    echo "<p><strong>Proponente:</strong> " . $nome . "</p>";
+    echo "<p><strong>Idade:</strong> " . $idade . " anos</p>";
+    echo "<p><strong>Valor do cavalo:</strong> R$ " . number_format($valor, 2, ',', '.') . "</p>";
+    echo "<p><strong>Quantidade de parcelas:</strong> " . $parcelas . "x</p>";
+    echo "<p><strong>Valor total:</strong> R$ " . number_format($valorTotal, 2, ',', '.') . "</p>";
+    echo "<p><strong>Valor de cada parcela:</strong> R$ " . number_format($valorParcela, 2, ',', '.') . "</p>";
 
-$nome = $_POST['txt-nome'];
-$idade = $_POST['txt_idade'];
-$valorBase = $_POST['txt_valor'];
-$parcelas = $_POST['txt_parcelas'];
 
-$valorFinal = $valorBase;
+    if ($idade >= 18 && $valor > 30000) {
 
-if ($parcelas == 12) {
-    $valorFinal = $valorBase *1.05;
-}elseif ($parcelas == 24) {
-    $valorFinal = $valorBase *1.12;
-}
-$valorParcela == $valorFinal / $parcelas;
+        echo "<h3>Cupom VIP</h3>";
+        echo "<p>Parabéns! Você recebeu um <strong>Cupom VIP de R$ 1.000,00</strong>.</p>";
 
-echo "<h2>Resumo da Simulação de Financiamento</h2>";
-echo "<p><strong>Proponente:</strong> " . $nome . "(" . $idade . " anos)</p>";
-echo "<p><strong>Valor Base do Animal:</strong> R$ " . number_format($valorBase, 2, ',', '.') . "</p>";
-echo "<p><strong>Opção de Pagamento:</strong> " . $parcelas . "x</p>";
-echo "<p><strong>Valor Total Final;</strong> R$ " . number_format($valorFinal, 2, ',', '.') . "</p>";
-echo "<p><strong>Valor de cada parcela:</strong> ". $parcelas . "x de R$ ". number_format($valorParcela, 2, ',', '.') . "</p>";
+    } else {
 
-if ($idade >= 18 &&$valorBase > 3000) {
-    echo "<div style= 'color: green; front-weight: bold; margin-top: 15px;'>";
-        echo "<🎉 Parabéns! Você ganhou um Cumpom VIP de R$ 1.000,00 para a sua compra!";
-            echo "</div>";
+        echo "<p>O cliente não possui os requisitos para receber o Cupom VIP.</p>";
     }
 }
+
 ?>
 
-<br>
-< a href="index.php">Voltar ao início</a>
+</div>
+
 </body>
 </html>
